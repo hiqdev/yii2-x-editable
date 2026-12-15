@@ -160,10 +160,17 @@ trait XEditableTrait
                 $result = ArrayHelper::getValues($this->pluginOptions['source'], $result);
             }
 
-            $result = implode('<br />', $result);
+            $result = implode('<br />', array_map([$this, 'escapeDisplayValue'], $result));
+        } else {
+            $result = $this->escapeDisplayValue($result);
         }
 
         $this->pluginOptions['data-display-value'] = $result;
+    }
+
+    private function escapeDisplayValue($value): string
+    {
+        return Html::encode($value, false);
     }
 
     public function prepareHtml($data)
